@@ -1,0 +1,53 @@
+-- creating STREAMING schema
+CREATE SCHEMA IF NOT EXISTS STOCKSTREAM.STREAMING
+    COMMENT = 'Real-time enriched data from Python streaming processor';
+
+CREATE TABLE IF NOT EXISTS STREAMING.TRADES_ENRICHED (
+    ticker                  VARCHAR,
+    candle_timestamp        TIMESTAMP_TZ,
+    trade_date              DATE,
+    open                    FLOAT,
+    high                    FLOAT,
+    low                     FLOAT,
+    close                   FLOAT,
+    volume                  INTEGER,
+    is_bullish              BOOLEAN,
+    price_range             FLOAT,
+    candle_return_pct       FLOAT,
+    typical_price           FLOAT,
+    dollar_volume           FLOAT,
+    volatility_pct          FLOAT,
+    processed_at            TIMESTAMP_TZ,
+    ingestion_timestamp     TIMESTAMP_TZ
+);
+
+CREATE TABLE IF NOT EXISTS STREAMING.QUOTES_ENRICHED (
+    ticker                  VARCHAR,
+    ingestion_timestamp     TIMESTAMP_TZ,
+    quote_date              DATE,
+    current_price           FLOAT,
+    previous_close          FLOAT,
+    bid                     FLOAT,
+    ask                     FLOAT,
+    spread                  FLOAT,
+    spread_pct              FLOAT,
+    daily_change_pct        FLOAT,
+    daily_change_abs        FLOAT,
+    mid_price               FLOAT,
+    price_direction         VARCHAR,
+    is_market_open          BOOLEAN,
+    market_state            VARCHAR,
+    processed_at            TIMESTAMP_TZ
+);
+
+CREATE TABLE IF NOT EXISTS STREAMING.ALERTS (
+    alert_id                VARCHAR,
+    ticker                  VARCHAR,
+    alert_type              VARCHAR,
+    alert_message           VARCHAR,
+    severity                VARCHAR,
+    metric_value            FLOAT,
+    threshold_value         FLOAT,
+    detected_at             TIMESTAMP_TZ,
+    source_topic            VARCHAR
+);

@@ -1,0 +1,28 @@
+##############################################################################
+# transformation/stockstream/models/staging/sources.yml
+#
+# PURPOSE:
+#   Declares the RAW Snowflake tables as dbt sources.
+#   Allows dbt models to reference them using {{ source() }}
+#   instead of hardcoding table names.
+#
+# WHY THIS MATTERS:
+#   If you rename a table, you change it here once.
+#   All models that reference it update automatically.
+#   dbt also uses this for lineage graphs and freshness checks.
+##############################################################################
+
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw data loaded from S3 via COPY INTO"
+    database: STOCKSTREAM
+    schema: RAW
+    tables:
+      - name: trades
+        description: "Raw OHLCV trade records from stock.trades Kafka topic"
+      - name: quotes
+        description: "Raw quote snapshots from stock.quotes Kafka topic"
+      - name: fundamentals
+        description: "Raw company fundamentals from stock.fundamentals Kafka topic"

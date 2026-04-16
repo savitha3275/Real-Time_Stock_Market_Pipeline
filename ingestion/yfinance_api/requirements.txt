@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+yfinance
+pandas
+numpy
+requests
+httpx
+python-dotenv
+python-multipart

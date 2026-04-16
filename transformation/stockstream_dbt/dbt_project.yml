@@ -1,0 +1,75 @@
+##############################################################################
+# transformation/stockstream/dbt_project.yml
+#
+# PURPOSE:
+#   Main configuration file for the StockStream dbt project.
+#   Tells dbt:
+#     - project name and version
+#     - which profile to use for Snowflake connection
+#     - where models live
+#     - which schema each model folder writes to
+##############################################################################
+
+name: stockstream_dbt
+# Project name — must match the profile name in profiles.yml
+
+version: '1.0.0'
+# Project version — increment when making breaking changes
+
+profile: stockstream_dbt
+# Which profile in profiles.yml to use for connection
+# Must match the top-level key in ~/.dbt/profiles.yml
+
+# ─────────────────────────────────────────────────────────────
+# FILE PATHS
+# Tell dbt where to find models, tests, macros
+# ─────────────────────────────────────────────────────────────
+
+model-paths:      ["models"]
+test-paths:       ["tests"]
+macro-paths:      ["macros"]
+target-path:      "target"
+clean-targets:    ["target", "dbt_packages"]
+
+
+# ─────────────────────────────────────────────────────────────
+# MODEL CONFIGURATIONS
+#
+# Controls which schema each folder of models writes to.
+# Each folder maps to one Snowflake schema.
+#
+# +materialized controls how dbt creates the model:
+#   view    = creates a SQL view (no data stored, fast)
+#   table   = creates a physical table (data stored, slower to build)
+#   incremental = appends new data only (fastest for large tables)
+# ─────────────────────────────────────────────────────────────
+
+models:
+  stockstream_dbt:
+
+    staging:
+      +schema: STAGING
+      +materialized: view
+      # Staging models are views — lightweight, no storage cost.
+      # They clean and type the raw data on the fly.
+      # Fast to rebuild, always reflects latest RAW data.
+
+    dim:
+      +schema: DIM
+      +materialized: table
+      # Dimension tables are physical tables.
+      # They change slowly — rebuild daily is fine.
+      # Queries are faster against tables than views.
+
+    fct:
+      +schema: FCT
+      +materialized: table
+      # Fact tables are physical tables.
+      # Large datasets — table materialization is required.
+      # Use incremental in production to avoid full rebuilds.
+
+    mart:
+      +schema: MART
+      +materialized: table
+      # Mart tables are the final reporting layer.
+      # Always physical tables — dashboards query these directly.

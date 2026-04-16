@@ -1,0 +1,13 @@
+# Secrets
+.env
+
+# Data
+data/
+*.csv
+
+# Python
+venv/
+__pycache__/
+
+# Kafka logs (if any)
+*.log
